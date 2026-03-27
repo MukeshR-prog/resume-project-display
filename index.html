@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Top Section with QR Code */
+        .top-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .intro-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .intro-text p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-section img {
+            max-width: 200px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .qr-label {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #667eea;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Projects Grid */
+        .projects-section h2 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Project Card */
+        .project-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            color: #667eea;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+
+        .project-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-visit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-visit:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-copy {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-copy:hover {
+            background: #e0e0e0;
+            border-color: #999;
+        }
+
+        .btn-copy.copied {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .intro-text h2 {
+                font-size: 1.4rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                min-width: auto;
+            }
+
+            body {
+                padding: 20px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.6rem;
+            }
+
+            .header p {
+                font-size: 0.95rem;
+            }
+
+            .top-section {
+                padding: 20px;
+            }
+
+            .qr-section img {
+                max-width: 160px;
+            }
+
+            .intro-text h2 {
+                font-size: 1.2rem;
+            }
+
+            .project-card {
+                padding: 18px;
+            }
+
+            .project-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .project-card p {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="container">
+        <div class="header">
+            <h1>My Projects Portfolio</h1>
+            <p>Exploring ideas through code</p>
+        </div>
+
+        <!-- Top Section with QR and Intro -->
+        <div class="top-section">
+            <div class="intro-text">
+                <h2>Welcome 👋</h2>
+                <p>Here's a collection of my recent projects, showcasing my work in web development, design, and innovative solutions.</p>
+                <p>Feel free to explore each project and see what I've been working on!</p>
+            </div>
+            <div class="qr-section">
+                <img id="qrCode" src="" alt="QR Code">
+                <div class="qr-label">📱 Scan to view this page</div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div>
+            <h2 class="projects-section" style="margin-top: 50px;">Featured Projects</h2>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        // Project Data - Easy to edit and add more projects
+        const projects = [
+            {
+                title: "Portfolio Website",
+                description: "A modern, responsive portfolio showcasing my work and skills with smooth animations and clean design.",
+                url: "https://example-portfolio.vercel.app"
+            },
+            {
+                title: "Task Management App",
+                description: "A full-featured task management application built with React. Includes real-time updates, filtering, and dark mode.",
+                url: "https://example-tasks.vercel.app"
+            },
+            {
+                title: "Weather Dashboard",
+                description: "Real-time weather application using a weather API. Features location detection, forecasts, and beautiful UI components.",
+                url: "https://example-weather.vercel.app"
+            },
+            {
+                title: "E-Commerce Store",
+                description: "A complete e-commerce platform with product catalog, shopping cart, and checkout functionality.",
+                url: "https://example-store.vercel.app"
+            },
+            {
+                title: "Blog Platform",
+                description: "A multi-user blogging platform with markdown support, comments, and social sharing features.",
+                url: "https://example-blog.vercel.app"
+            }
+        ];
+
+        // Generate QR Code
+        function generateQRCode() {
+            const currentUrl = window.location.href;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(currentUrl)}`;
+            document.getElementById('qrCode').src = qrApiUrl;
+        }
+
+        // Render Projects
+        function renderProjects() {
+            const projectsGrid = document.getElementById('projectsGrid');
+            projectsGrid.innerHTML = projects.map((project, index) => `
+                <div class="project-card">
+                    <h3>${project.title}</h3>
+                    <p>${project.description}</p>
+                    <div class="project-actions">
+                        <a href="${project.url}" target="_blank" class="btn btn-visit">
+                            Visit Project →
+                        </a>
+                        <button class="btn btn-copy" onclick="copyToClipboard('${project.url}', this)">
+                            Copy Link
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Copy to Clipboard Function
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✓ Copied!';
+                button.classList.add('copied');
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Failed to copy to clipboard');
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            generateQRCode();
+            renderProjects();
+        });
+    </script>
+</body>
+</html>
