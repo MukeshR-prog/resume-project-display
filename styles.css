@@ -6,8 +6,8 @@
     --text: #0f172a;
     --muted: #475569;
     --line: rgba(100, 116, 139, 0.22);
-    --primary: #2f46a6;
-    --primary-strong: #25398f;
+    --primary: #334155;
+    --primary-strong: #1f2937;
     --ring: rgba(47, 70, 166, 0.2);
     --shadow-soft: 0 14px 34px rgba(15, 23, 42, 0.08);
     --shadow-card: 0 18px 38px rgba(15, 23, 42, 0.12);
@@ -123,28 +123,72 @@ body.loaded {
     cursor: pointer;
 }
 
+.btn-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    flex: 0 0 auto;
+}
+
 .button.primary {
     color: #ffffff;
     background: linear-gradient(145deg, var(--primary), var(--primary-strong));
-    box-shadow: 0 12px 24px rgba(47, 70, 166, 0.28);
+    box-shadow: 0 12px 24px rgba(51, 65, 85, 0.24);
 }
 
 .button.primary:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 16px 30px rgba(47, 70, 166, 0.35);
+    box-shadow: 0 16px 30px rgba(31, 41, 55, 0.32);
 }
 
 .button.secondary {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.9);
-    border-color: var(--line);
-    box-shadow: 0 10px 22px rgba(100, 116, 139, 0.12);
+    color: #1e293b;
+    background: rgba(248, 250, 252, 0.92);
+    border-color: rgba(148, 163, 184, 0.45);
+    box-shadow: 0 8px 18px rgba(100, 116, 139, 0.1);
 }
 
 .button.secondary:hover {
     transform: translateY(-2px) scale(1.02);
-    border-color: rgba(47, 70, 166, 0.45);
-    box-shadow: 0 14px 26px rgba(100, 116, 139, 0.18);
+    background: rgba(241, 245, 249, 0.98);
+    border-color: rgba(100, 116, 139, 0.55);
+    box-shadow: 0 12px 22px rgba(100, 116, 139, 0.16);
+}
+
+.button.secondary.brand-github {
+    color: #111827;
+    background: rgba(17, 24, 39, 0.08);
+    border-color: rgba(17, 24, 39, 0.26);
+}
+
+.button.secondary.brand-github:hover {
+    background: rgba(17, 24, 39, 0.14);
+    border-color: rgba(17, 24, 39, 0.4);
+    box-shadow: 0 12px 22px rgba(17, 24, 39, 0.2);
+}
+
+.button.secondary.brand-linkedin {
+    color: #0a66c2;
+    background: rgba(10, 102, 194, 0.08);
+    border-color: rgba(10, 102, 194, 0.26);
+}
+
+.button.secondary.brand-linkedin:hover {
+    background: rgba(10, 102, 194, 0.14);
+    border-color: rgba(10, 102, 194, 0.42);
+    box-shadow: 0 12px 22px rgba(10, 102, 194, 0.2);
+}
+
+.button.secondary.brand-leetcode {
+    color: #d97706;
+    background: rgba(217, 119, 6, 0.09);
+    border-color: rgba(217, 119, 6, 0.3);
+}
+
+.button.secondary.brand-leetcode:hover {
+    background: rgba(217, 119, 6, 0.16);
+    border-color: rgba(217, 119, 6, 0.44);
+    box-shadow: 0 12px 22px rgba(217, 119, 6, 0.2);
 }
 
 .hero-note {
